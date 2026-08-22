@@ -52,16 +52,16 @@ export default function Home() {
           <p>Die Dramaturgie war von Anfang an stark.</p>
         </div>
         <figure className="photo photo-one"><img src={`${basePath}/photos/lia-baby-wow.jpg`} alt="Lia als Baby mit grossen Augen"/><figcaption><b>2008</b> Als Lia realisiert, dass sie sich ihre Oper erst in 18 Jahren aussuchen darf.</figcaption></figure>
-        <figure className="photo photo-two"><img src={`${basePath}/photos/lia-zeremonie.jpg`} alt="Lia als Baby bei einer Feier"/><figcaption><b>Probe 1</b> Text noch nicht ganz gelernt. Ausdruck: Weltklasse.</figcaption></figure>
-        <figure className="photo photo-three"><img src={`${basePath}/photos/lia-goetti.jpg`} alt="Lia als Baby auf dem Arm von Götti Patrick"/><figcaption><b>Mit Götti</b> Wir üben schon mal den seriösen Kulturgesichtsausdruck.</figcaption></figure>
-        <figure className="photo photo-four"><img src={`${basePath}/photos/lia-dinner.jpg`} alt="Lia als Baby beim gemeinsamen Abendessen"/><figcaption><b>Foreshadowing</b> Abendessen war schon damals Teil des Vertrags.</figcaption></figure>
+        <figure className="photo photo-two"><img src={`${basePath}/photos/lia-zeremonie.jpg`} alt="Lia als Baby bei einer Feier"/><figcaption><b>Probe 1</b> Text noch nicht ganz gelernt.</figcaption></figure>
+        <figure className="photo photo-three"><img src={`${basePath}/photos/lia-goetti.jpg`} alt="Lia als Baby auf dem Arm ihres Papas"/><figcaption><b>Mit Papa</b> Ewige Jugend.</figcaption></figure>
+        <figure className="photo photo-four"><img src={`${basePath}/photos/lia-dinner.jpg`} alt="Lia als Baby beim gemeinsamen Abendessen"/><figcaption><b>Foreshadowing</b> Essen war schon damals Teil des Vertrags.</figcaption></figure>
       </section>
 
       <section className="invitation" id="geschenk">
         <div className="invite-heading">
           <span className="act light">DAS GESCHENK</span>
           <h2>Du wählst.<br /><em>Ich lade ein.</em></h2>
-          <p>Eine Oper für uns zwei — inklusive Abendessen davor oder danach. Kulinarische Dramaturgie entscheiden wir gemeinsam.</p>
+          <p>Ein Opernbesuch — inklusive Abendessen.</p>
         </div>
         <div className="opera-list">
           {operas.map((opera, index) => (
@@ -82,7 +82,7 @@ export default function Home() {
         <div className="finale-copy">
           <span className="act">FINALE</span>
           <h2>Liebe Lia,</h2>
-          <p>ich wünsche dir zum 18. Geburtstag ganz viel Freude, Mut, wunderbare Überraschungen — und immer einen guten Platz, wenn das Leben wieder grosses Theater macht.</p>
+          <p>ich wünsche dir zum 18. Geburtstag alles erdenklich Gute, ganz viel Freude, Mut, wunderbare Überraschungen — und immer einen guten Platz, wenn das Leben wieder grosses Theater macht.</p>
           <p>Ich freue mich riesig auf unseren gemeinsamen Abend.</p>
           <div className="signature">Alles Liebe<br /><b>dein Götti Patrick</b> ♥</div>
         </div>
