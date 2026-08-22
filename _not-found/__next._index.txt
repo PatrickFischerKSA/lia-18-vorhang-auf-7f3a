@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+:HL["/lia-18-vorhang-auf-7f3a/_next/static/css/0453148cc4295f11.css","style"]
+:HL["/lia-18-vorhang-auf-7f3a/mit-18.mp3","audio",{"type":"audio/mpeg"}]
+0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/lia-18-vorhang-auf-7f3a/_next/static/css/0453148cc4295f11.css","precedence":"next"}]],["$","html",null,{"lang":"de","children":[["$","head",null,{"children":["$","link",null,{"rel":"preload","href":"/lia-18-vorhang-auf-7f3a/mit-18.mp3","as":"audio","type":"audio/mpeg"}]}],["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}]]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"LGxTcQw4cbhZJ4eu2-6NN"}

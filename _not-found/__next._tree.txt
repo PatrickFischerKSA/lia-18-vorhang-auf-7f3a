@@ -1,0 +1,3 @@
+:HL["/lia-18-vorhang-auf-7f3a/_next/static/css/0453148cc4295f11.css","style"]
+:HL["/lia-18-vorhang-auf-7f3a/mit-18.mp3","audio",{"type":"audio/mpeg"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"LGxTcQw4cbhZJ4eu2-6NN"}
