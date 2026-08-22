@@ -3,12 +3,12 @@
 import { useRef, useState, type CSSProperties } from "react";
 
 const operas = [
-  { title: "Moses und Aron", vibe: "Goldenes Kalb, grosse Fragen, null Langeweile.", tag: "monumental" },
-  { title: "If I do not return", vibe: "Hania Rani, Renaissance und futuristische Magie.", tag: "mystisch" },
-  { title: "Doctor Atomic", vibe: "Kernphysik als Oper. Ganz normaler Göttitag.", tag: "explosiv" },
-  { title: "Angels in America", vibe: "Grosses Gefühl, grosse Bühne, grosse Engel.", tag: "episch" },
-  { title: "Rachmaninow – Die drei Opern", vibe: "Warum eine Oper, wenn man drei haben kann?", tag: "maximal" },
-  { title: "Das Rheingold", vibe: "Götter, Gold und Familiendrama. Passt also.", tag: "legendär" },
+  { title: "Moses und Aron", vibe: "Goldenes Kalb, grosse Fragen, null Langeweile.", place: "Grosse Bühne · Theater Basel", tag: "monumental", url: "https://www.theater-basel.ch/de/mosesundaron" },
+  { title: "If I do not return", vibe: "Hania Rani, Renaissance und futuristische Magie.", place: "Elisabethenkirche · Basel", tag: "mystisch", url: "https://www.theater-basel.ch/de/ifidonotreturn" },
+  { title: "Doctor Atomic", vibe: "Kernphysik als Oper. Ganz normaler Göttitag.", place: "Hauptbühne · Opernhaus Zürich", tag: "explosiv", url: "https://www.opernhaus.ch/spielplan/kalendarium/doctor-atomic/2026-2027/" },
+  { title: "Angels in America", vibe: "Grosses Gefühl, grosse Bühne, grosse Engel.", place: "Theater Winterthur", tag: "episch", url: "https://www.opernhaus.ch/spielplan/kalendarium/angels-in-america/2026-2027/" },
+  { title: "Rachmaninow – Die drei Opern", vibe: "Warum eine Oper, wenn man drei haben kann?", place: "Hauptbühne · Opernhaus Zürich", tag: "maximal", url: "https://www.opernhaus.ch/spielplan/kalendarium/rachmaninov-die-drei-opern/2026-2027/" },
+  { title: "Das Rheingold", vibe: "Götter, Gold und Familiendrama. Passt also.", place: "Hauptbühne · Opernhaus Zürich", tag: "legendär", url: "https://www.opernhaus.ch/spielplan/kalendarium/das-rheingold/2026-2027/" },
 ];
 
 const tinsel = Array.from({ length: 38 }, (_, index) => ({
@@ -109,15 +109,14 @@ export default function Home() {
         </div>
         <div className="opera-list">
           {operas.map((opera, index) => (
-            <button key={opera.title} className={selected === opera.title ? "opera active" : "opera"} onClick={() => setSelected(opera.title)}>
-              <span className="num">0{index + 1}</span><span className="opera-copy"><b>{opera.title}</b><small>{opera.vibe}</small></span><span className="tag">{opera.tag}</span><span className="pick">{selected === opera.title ? "✓" : "+"}</span>
-            </button>
+            <a key={opera.title} className="opera" href={opera.url} target="_blank" rel="noreferrer">
+              <span className="num">0{index + 1}</span><span className="opera-copy"><b>{opera.title}</b><small>{opera.vibe}</small><small className="place">⌖ {opera.place}</small></span><span className="tag">{opera.tag}</span><span className="pick" aria-hidden="true">↗</span>
+            </a>
           ))}
           <button className={selected === "Eigener Vorschlag" ? "opera active wildcard" : "opera wildcard"} onClick={() => setSelected("Eigener Vorschlag")}>
             <span className="num">07</span><span className="opera-copy"><b>Dein eigener Vorschlag</b><small>Plot Twist: Du hast längst eine bessere Idee.</small></span><span className="tag">Joker</span><span className="pick">{selected === "Eigener Vorschlag" ? "✓" : "+"}</span>
           </button>
         </div>
-        <a className="programme-link" href="https://planes-sit-wl6.craft.me/lcEfAypBgCuRcn" target="_blank" rel="noreferrer">Alle Vorschläge im Original ansehen ↗</a>
         {selected && <div className="selection-toast" role="status">Ausgezeichnete Wahl: <b>{selected}</b>. Jetzt Götti Patrick Bescheid geben! 🎭</div>}
       </section>
 
