@@ -15,8 +15,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
   return (
     <html lang="de">
+      <head>
+        <link rel="preload" href={`${basePath}/mit-18.mp3`} as="audio" type="audio/mpeg" />
+      </head>
       <body>{children}</body>
     </html>
   );

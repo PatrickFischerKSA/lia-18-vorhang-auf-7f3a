@@ -46,8 +46,8 @@ export default function Home() {
   };
 
   return (
-    <main onClickCapture={startMusic}>
-      <audio ref={audioRef} src={`${basePath}/mit-18.mp3`} preload="metadata" loop />
+    <main onPointerDownCapture={startMusic}>
+      <audio ref={audioRef} src={`${basePath}/mit-18.mp3`} preload="auto" loop />
       <button className={`music-toggle ${musicOn ? "playing" : ""}`} onClick={toggleMusic} aria-label={musicOn ? "Musik pausieren" : "Musik abspielen"}>
         <span>{musicOn ? "♫" : "♪"}</span>{musicOn ? "Musik an" : "Musik ab"}
       </button>
