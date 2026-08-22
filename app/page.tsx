@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 
 const operas = [
   { title: "Moses und Aron", vibe: "Goldenes Kalb, grosse Fragen, null Langeweile.", tag: "monumental" },
@@ -11,13 +11,57 @@ const operas = [
   { title: "Das Rheingold", vibe: "Götter, Gold und Familiendrama. Passt also.", tag: "legendär" },
 ];
 
+const tinsel = Array.from({ length: 38 }, (_, index) => ({
+  left: (index * 37) % 101,
+  delay: -((index * 0.47) % 9),
+  duration: 6 + ((index * 23) % 50) / 10,
+  drift: ((index * 41) % 180) - 90,
+  rotate: (index * 67) % 360,
+}));
+
 export default function Home() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   const [opened, setOpened] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
+  const [musicOn, setMusicOn] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const musicAttempted = useRef(false);
+
+  const startMusic = () => {
+    if (musicAttempted.current) return;
+    musicAttempted.current = true;
+    audioRef.current?.play().then(() => setMusicOn(true)).catch(() => undefined);
+  };
+
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    musicAttempted.current = true;
+    if (audio.paused) {
+      void audio.play().then(() => setMusicOn(true));
+    } else {
+      audio.pause();
+      setMusicOn(false);
+    }
+  };
 
   return (
-    <main>
+    <main onClickCapture={startMusic}>
+      <audio ref={audioRef} src={`${basePath}/mit-18.mp3`} preload="metadata" loop />
+      <button className={`music-toggle ${musicOn ? "playing" : ""}`} onClick={toggleMusic} aria-label={musicOn ? "Musik pausieren" : "Musik abspielen"}>
+        <span>{musicOn ? "♫" : "♪"}</span>{musicOn ? "Musik an" : "Musik ab"}
+      </button>
+      <div className="tinsel-rain" aria-hidden="true">
+        {tinsel.map((piece, index) => (
+          <i key={index} style={{
+            "--x": `${piece.left}vw`,
+            "--delay": `${piece.delay}s`,
+            "--duration": `${piece.duration}s`,
+            "--drift": `${piece.drift}px`,
+            "--rotate": `${piece.rotate}deg`,
+          } as CSSProperties} />
+        ))}
+      </div>
       <section className="hero">
         <div className="hero-photo" style={{ backgroundImage: `linear-gradient(90deg,rgba(10,8,5,.2),rgba(10,8,5,.72)),url('${basePath}/photos/lia-18.jpg')` }} aria-hidden="true" />
         <div className="grain" />
