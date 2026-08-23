@@ -11,6 +11,14 @@ const operas = [
   { title: "Das Rheingold", vibe: "Götter, Gold und Familiendrama. Passt also.", place: "Hauptbühne · Opernhaus Zürich", tag: "Wagners Musikdrama", url: "https://www.opernhaus.ch/spielplan/kalendarium/das-rheingold/2026-2027/", facts: "Richard Wagner · Deutsch · Vorabend des «Ring» · ohne Pause", story: "Alberich verzichtet auf Liebe, raubt das Rheingold und schmiedet einen Ring mit Weltherrschaftspotenzial. Wotan braucht das Gold wiederum, um seine unbezahlte Luxusimmobilie Walhall zu finanzieren. Verträge brechen, Flüche wirken – der ganze «Ring» nimmt Fahrt auf.", sound: "Aus einem fast unhörbaren Es-Dur-Akkord wächst der Rhein. Danach erzählt ein Netz aus Leitmotiven von Figuren, Dingen und Ideen – im Grunde die musikalische Urform moderner Filmsoundtracks.", fit: "du Wagners «Ring» mit seinem kürzesten Teil beginnen und verfolgen willst, wie Leitmotive Gold, Macht, Verträge und Liebesverzicht musikalisch miteinander verknüpfen.", sources: [["BBC Music Magazine: Werkführer", "https://www.classical-music.com/features/works/guide-wagners-das-rheingold"], ["PBS: Musik und Leitmotive", "https://www.pbs.org/wnet/gperf/gp-at-the-met-wagners-ring-cycle-das-rheingold-program-note/1404/"]] },
 ];
 
+const videos: Record<string, { id: string; label: string }> = {
+  "Moses und Aron": { id: "L_gpwQAoy2g", label: "Moses und Aron – Hörprobe" },
+  "If I do not return": { id: "pA1SZOWUoSU", label: "Hania Rani – Hörprobe" },
+  "Doctor Atomic": { id: "DyFVCP_qRdI", label: "Doctor Atomic – Hörprobe" },
+  "Angels in America": { id: "gv1YVgiGtPE", label: "Angels in America – Hörprobe" },
+  "Das Rheingold": { id: "gVUanA7g-Vs", label: "Das Rheingold – Hörprobe" },
+};
+
 const restaurants = {
   basel: [
     ["Restaurant Kunsthalle", "https://www.restaurant-kunsthalle.ch/restaurants/"],
@@ -138,6 +146,12 @@ export default function Home() {
                 <p className="facts">{opera.facts}</p>
                 <div className="detail-grid"><div><span>WORUM GEHT’S?</span><p>{opera.story}</p></div><div><span>WIE KLINGT’S?</span><p>{opera.sound}</p></div><div><span>PASST ZU DIR, WENN …</span><p>{opera.fit}</p></div></div>
                 {opera.note && <p className="context-note"><b>Gut zu wissen:</b> {opera.note}</p>}
+                {videos[opera.title] && <div className="video-sample">
+                  <div className="video-heading"><span>HÖRPROBE</span><p>Ton an. Kurz eintauchen. Dann weiterentscheiden.</p></div>
+                  <div className="video-frame">
+                    <iframe src={`https://www.youtube-nocookie.com/embed/${videos[opera.title].id}?rel=0`} title={videos[opera.title].label} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+                  </div>
+                </div>}
                 <div className="restaurant-row">
                   <span>ABENDESSEN IN DER NÄHE</span>
                   <div className="restaurant-links">
