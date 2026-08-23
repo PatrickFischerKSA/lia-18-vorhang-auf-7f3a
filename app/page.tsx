@@ -16,6 +16,7 @@ const videos: Record<string, { id: string; label: string }> = {
   "If I do not return": { id: "pA1SZOWUoSU", label: "Hania Rani – Hörprobe" },
   "Doctor Atomic": { id: "DyFVCP_qRdI", label: "Doctor Atomic – Hörprobe" },
   "Angels in America": { id: "gv1YVgiGtPE", label: "Angels in America – Hörprobe" },
+  "Rachmaninow – Die drei Opern": { id: "6fRHpMKetFo", label: "Rachmaninow: Aleko – Hörprobe" },
   "Das Rheingold": { id: "gVUanA7g-Vs", label: "Das Rheingold – Hörprobe" },
 };
 
