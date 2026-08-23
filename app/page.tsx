@@ -11,6 +11,27 @@ const operas = [
   { title: "Das Rheingold", vibe: "Götter, Gold und Familiendrama. Passt also.", place: "Hauptbühne · Opernhaus Zürich", tag: "Wagners Musikdrama", url: "https://www.opernhaus.ch/spielplan/kalendarium/das-rheingold/2026-2027/", facts: "Richard Wagner · Deutsch · Vorabend des «Ring» · ohne Pause", story: "Alberich verzichtet auf Liebe, raubt das Rheingold und schmiedet einen Ring mit Weltherrschaftspotenzial. Wotan braucht das Gold wiederum, um seine unbezahlte Luxusimmobilie Walhall zu finanzieren. Verträge brechen, Flüche wirken – der ganze «Ring» nimmt Fahrt auf.", sound: "Aus einem fast unhörbaren Es-Dur-Akkord wächst der Rhein. Danach erzählt ein Netz aus Leitmotiven von Figuren, Dingen und Ideen – im Grunde die musikalische Urform moderner Filmsoundtracks.", fit: "du Wagners «Ring» mit seinem kürzesten Teil beginnen und verfolgen willst, wie Leitmotive Gold, Macht, Verträge und Liebesverzicht musikalisch miteinander verknüpfen.", sources: [["BBC Music Magazine: Werkführer", "https://www.classical-music.com/features/works/guide-wagners-das-rheingold"], ["PBS: Musik und Leitmotive", "https://www.pbs.org/wnet/gperf/gp-at-the-met-wagners-ring-cycle-das-rheingold-program-note/1404/"]] },
 ];
 
+const restaurants = {
+  basel: [
+    ["Restaurant Kunsthalle", "https://www.restaurant-kunsthalle.ch/restaurants/"],
+    ["Restaurant Besenstiel", "https://www.besenstiel.ch/"],
+  ],
+  zurich: [
+    ["Lulu", "https://www.lulu-zh.ch/"],
+    ["Brasserie Schiller", "https://www.brasserie-schiller.ch/homepage/restaurant/"],
+    ["Rosaly’s", "https://www.rosalys.ch/"],
+  ],
+  winterthur: [
+    ["Brasserie Les Coulisses", "https://theater.winterthur.ch/haus/les-coulisses/bar-brasserie-cafe.html"],
+  ],
+} as const;
+
+const restaurantsFor = (place: string) => place.includes("Winterthur")
+  ? restaurants.winterthur
+  : place.includes("Zürich")
+    ? restaurants.zurich
+    : restaurants.basel;
+
 const tinsel = Array.from({ length: 38 }, (_, index) => ({
   left: (index * 37) % 101,
   delay: -((index * 0.47) % 9),
@@ -83,8 +104,8 @@ export default function Home() {
           <h2>Bevor wir anfangen:<br />Das musst du sehen.</h2>
         </div>
         <a className="insta-card" href="https://www.instagram.com/p/Dacz_OEoAm_/?hl=de" target="_blank" rel="noreferrer">
-          <span className="insta-icon">◎</span>
-          <span><b>Open first.</b><small>Instagram-Geheimauftrag für Lia</small></span>
+          <span className="insta-icon">✦</span>
+          <span><b>Open first.</b><small>Nicht spicken. Einfach öffnen.</small></span>
           <i>↗</i>
         </a>
       </section>
@@ -117,6 +138,12 @@ export default function Home() {
                 <p className="facts">{opera.facts}</p>
                 <div className="detail-grid"><div><span>WORUM GEHT’S?</span><p>{opera.story}</p></div><div><span>WIE KLINGT’S?</span><p>{opera.sound}</p></div><div><span>PASST ZU DIR, WENN …</span><p>{opera.fit}</p></div></div>
                 {opera.note && <p className="context-note"><b>Gut zu wissen:</b> {opera.note}</p>}
+                <div className="restaurant-row">
+                  <span>ABENDESSEN IN DER NÄHE</span>
+                  <div className="restaurant-links">
+                    {restaurantsFor(opera.place).map(([name, url]) => <a href={url} target="_blank" rel="noreferrer" key={url}>{name}<i>↗</i></a>)}
+                  </div>
+                </div>
                 <div className="source-row"><span>Weiterlesen:</span><a href={opera.url} target="_blank" rel="noreferrer">Produktion ↗</a>{opera.sources.map(([label, url]) => <a href={url} target="_blank" rel="noreferrer" key={url}>{label} ↗</a>)}</div>
               </div>}
             </div>
